@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/students"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Priya Sharma",
+      "email": "priya@example.com",
+      "phone": "9876543210",
+      "course": "Computer Science",
+      "year": "2nd Year"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201 Created',()=>pm.response.to.have.status(201));
+      pm.collectionVariables.set('studentId', pm.response.json().id);
+    language: text/javascript
+order: 2000

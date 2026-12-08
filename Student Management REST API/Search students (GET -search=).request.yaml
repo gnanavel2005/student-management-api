@@ -1,0 +1,11 @@
+$kind: http-request
+name: Search students (GET ?search=)
+url: "{{baseUrl}}/api/students?search=priya"
+method: GET
+queryParams:
+  search: priya
+scripts:
+  - type: afterResponse
+    code: pm.test('200 OK',()=>pm.response.to.have.status(200));
+    language: text/javascript
+order: 4000
