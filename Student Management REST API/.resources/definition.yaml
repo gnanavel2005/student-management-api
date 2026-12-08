@@ -1,5 +1,0 @@
-$kind: collection
-description: ""
-variables:
-  baseUrl: http://localhost:5000
-  studentId: ""
